@@ -1,0 +1,74 @@
+{
+  "source": "data/synthetic/clip.mp4",
+  "timestamps": "data/synthetic/timestamps.txt",
+  "calibration": {
+    "image_points": [
+      [
+        135,
+        500
+      ],
+      [
+        835,
+        480
+      ],
+      [
+        690,
+        62
+      ],
+      [
+        270,
+        80
+      ]
+    ],
+    "belt_width_m": 0.6,
+    "belt_length_m": 3.0,
+    "px_per_m": 300
+  },
+  "belt_speed": {
+    "strip_y_m": [
+      0.05,
+      2.95
+    ],
+    "band_len_m": 0.32,
+    "max_mps": 2.0,
+    "tau_s": 0.1,
+    "deadband_mps": 0.006
+  },
+  "detector": {
+    "mode": "auto",
+    "model_path": "models/yolov8n.onnx",
+    "input_size": [
+      640,
+      360
+    ],
+    "run_every": 1,
+    "conf_threshold": 0.35,
+    "iou_threshold": 0.5,
+    "class_filter": [],
+    "min_area_m2": 0.0015,
+    "hsv_saturation_min": 70,
+    "hsv_value_delta": 28,
+    "split_touching": true
+  },
+  "tracker": {
+    "high_conf": 0.5,
+    "low_conf": 0.12,
+    "match_iou": 0.25,
+    "gate_m": 0.12,
+    "min_hits": 3,
+    "max_age_s": 0.4,
+    "speed_window_s": 0.4
+  },
+  "counting": {
+    "line_y_m": 2.1,
+    "direction": 1,
+    "band_m": 0.035,
+    "min_hits": 6,
+    "min_age_s": 0.25
+  },
+  "overlay": {
+    "show": true,
+    "rect_panel": true,
+    "write_video": true
+  }
+}

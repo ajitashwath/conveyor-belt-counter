@@ -1,0 +1,8 @@
+# Minimal by design: four packages, nothing else.
+# numpy is pinned below 2 because opencv-python wheels on PyPI are built against 1.x.
+numpy>=1.24,<2
+opencv-python>=4.8
+
+# Optional: only needed for the YOLOv8n ONNX detector.  The classical detector runs
+# without it, and detector.py imports onnxruntime lazily, so the demo works without it.
+onnxruntime>=1.16
